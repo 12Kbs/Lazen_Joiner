@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lazen Joiner</title>
+    <style>
+        body {
+            background: #0f172a;
+            color: #e5f0ff;
+            font-family: Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+        }
+        button {
+            background: #60a5fa;
+            border: none;
+            padding: 14px 28px;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            color: #020617;
+        }
+        button:hover {
+            background: #93c5fd;
+        }
+    </style>
+</head>
+<body>
+
+<div>
+    <h1>Lazen Joiner</h1>
+    <p id="status">Preparing join...</p>
+    <button onclick="join()">Click to Join</button>
+</div>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const placeId = params.get("placeId");
+    const jobId = params.get("gameInstanceId");
+
+    function join() {
+        if (!placeId || !jobId) {
+            document.getElementById("status").innerText = "Missing placeId or gameInstanceId";
+            return;
+        }
+
+        const robloxLink = `roblox://placeId=${placeId}&gameInstanceId=${jobId}`;
+        window.location.href = robloxLink;
+    }
+
+    // auto click after user gesture allowed
+    window.onload = () => {
+        if (placeId && jobId) {
+            document.getElementById("status").innerText = "Ready to join server";
+        }
+    };
+</script>
+
+</body>
+</html>
